@@ -1,0 +1,489 @@
+    /* استایل‌های پایه و عمومی */
+    :root {
+        --primary-color: #4361ee;
+        --primary-hover: #3a56d4;
+        --secondary-color: #3f37c9;
+        --success-color: #4cc9f0;
+        --danger-color: #f72585;
+        --warning-color: #f8961e;
+        --light-color: #f8f9fa;
+        --dark-color: #212529;
+        --text-color: #2b2d42;
+        --border-radius: 10px;
+        --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+        background-color: #f8fafc;
+        color: var(--text-color);
+        margin: 0;
+        padding: 0;
+        line-height: 1.7;
+        direction: rtl;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin: 30px 0;
+        font-size: 2.2rem;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 50%;
+        transform: translateX(50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+        border-radius: 2px;
+    }
+
+    /* استایل بخش اطلاعات کاربر */
+    .user-info {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: var(--box-shadow);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .user-info p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--text-color);
+    }
+
+    .user-info strong {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+
+    /* استایل بخش جستجو */
+    .search-section {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .search-section input {
+        flex: 1;
+        padding: 12px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        transition: var(--transition);
+        font-family: "Vazirmatn", sans-serif;
+    }
+
+    .search-section input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .search-btn {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: var(--transition);
+        font-family: "Vazirmatn", sans-serif;
+    }
+
+    .search-btn:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    }
+
+    /* استایل مدال */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        transition: all 0.4s ease;
+        overflow-y: auto;
+    }
+
+    .modal-content {
+        background-color: white;
+        margin: 5% auto;
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        width: 85%;
+        max-width: 750px;
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: modalFadeIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes modalFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .modal-title {
+        color: var(--primary-color);
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .close-btn {
+        color: #94a3b8;
+        font-size: 2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: var(--transition);
+        line-height: 1;
+    }
+
+    .close-btn:hover {
+        color: var(--danger-color);
+        transform: rotate(90deg);
+    }
+
+    /* استایل کارت‌های درس */
+    .course-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .course-row {
+        background: white;
+        padding: 25px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+        border-right: 5px solid var(--primary-color);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .course-row::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(67, 97, 238, 0.05) 0%, rgba(67, 97, 238, 0.01) 100%);
+        z-index: 0;
+    }
+
+    .course-row:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .course-row p {
+        margin: 10px 0;
+        color: #64748b;
+        font-size: 0.95rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .course-row p strong {
+        color: var(--text-color);
+        font-weight: 600;
+    }
+
+    .select-btn {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        margin-top: 15px;
+        transition: var(--transition);
+        width: 100%;
+        font-family: "Vazirmatn", sans-serif;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .select-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        z-index: -1;
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .select-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+    }
+
+    .select-btn:hover::before {
+        opacity: 1;
+    }
+
+    /* استایل جدول دروس انتخاب شده */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 30px 0;
+        background: white;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--box-shadow);
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: right;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    th {
+        background-color: var(--primary-color);
+        color: white;
+        font-weight: 500;
+        position: sticky;
+        top: 0;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+
+    tr:hover {
+        background-color: #f1f5f9;
+    }
+
+    .action-btn {
+        background-color: var(--danger-color);
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        font-family: "Vazirmatn", sans-serif;
+    }
+
+    .action-btn:hover {
+        background-color: #d1145a;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(247, 37, 133, 0.3);
+    }
+
+    /* استایل دکمه‌های پایین صفحه */
+    .finalize-btn {
+        background: linear-gradient(135deg, #4cc9f0, #4895ef);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 500;
+        transition: var(--transition);
+        width: 100%;
+        margin: 20px 0;
+        font-family: "Vazirmatn", sans-serif;
+    }
+
+    .finalize-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(76, 201, 240, 0.4);
+    }
+
+    .print-btn {
+        background: linear-gradient(135deg, #f8961e, #f3722c);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: var(--transition);
+        font-family: "Vazirmatn", sans-serif;
+    }
+
+    .print-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(248, 150, 30, 0.3);
+    }
+
+    /* استایل پیام‌ها */
+    .messages {
+        margin: 20px 0;
+    }
+
+    .message {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: var(--border-radius);
+        color: white;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        box-shadow: var(--box-shadow);
+    }
+
+    .message::before {
+        content: '';
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        margin-left: 10px;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+
+    .message.success {
+        background: linear-gradient(135deg, #38b000, #70e000);
+    }
+
+    .message.success::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E");
+    }
+
+    .message.error {
+        background: linear-gradient(135deg, #d00000, #dc2f02);
+    }
+
+    .message.error::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z'/%3E%3C/svg%3E");
+    }
+
+    /* استایل‌های ریسپانسیو */
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+
+        .user-info {
+            grid-template-columns: 1fr;
+            padding: 20px;
+        }
+
+        .search-section {
+            flex-direction: column;
+        }
+
+        .modal-content {
+            width: 95%;
+            padding: 20px;
+        }
+
+        table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        th, td {
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+    }
+
+    /* انیمیشن‌های اضافی */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .course-row {
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    /* استایل برای وضعیت‌های مختلف ظرفیت */
+    .low-capacity {
+        color: #d00000;
+        font-weight: bold;
+    }
+
+    .medium-capacity {
+        color: #f8961e;
+        font-weight: bold;
+    }
+
+    .high-capacity {
+        color: #38b000;
+        font-weight: bold;
+    }
+
+    /* استایل برای دکمه‌های غیرفعال */
+    .btn-disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    /* افکت‌های ویژه برای عناصر مهم */
+    .highlight {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(67, 97, 238, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+    }

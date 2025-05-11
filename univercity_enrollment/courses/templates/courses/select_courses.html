@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}"> <!-- CSRF Token -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'select/ss.css' %}">
+    <title>انتخاب واحد</title>
+</head>
+<body>
+    <!-- نمایش پیام‌ها -->
+    <div id="messages-container" class="messages">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <h1>سیستم انتخاب واحد</h1>
+
+        <!-- اطلاعات کاربر -->
+        <div class="user-info">
+            <p><strong>نام کاربری:</strong> {{ user.username }}</p>
+            <p><strong>شماره دانشجویی:</strong> {{ student_id }}</p>
+            <p><strong>مجموع واحدها:</strong> {{ total_units }}</p>
+        </div>
+
+        <!-- اطلاعات مالی -->
+        <div class="financial-info">
+            <h3>اطلاعات مالی</h3>
+            <div class="financial-details">
+                <p><strong>شهریه ثابت:</strong> {{ fixed_fee|floatformat:"0" }} تومان</p>
+                <p><strong>شهریه متغیر دروس:</strong> {{ variable_fees|floatformat:"0" }} تومان</p>
+                <p class="total-debt"><strong>کل بدهی:</strong> {{ total_fees|floatformat:"0" }} تومان</p>
+            </div>
+        </div>
+
+        <!-- جستجوی درس -->
+        <div class="search-section">
+            <input type="text" id="courseCodeInput" placeholder="کد درس را وارد کنید">
+            <button class="search-btn" onclick="searchCourse()">جستجو</button>
+        </div>
+
+        <!-- مدال نمایش اطلاعات درس -->
+        <div id="courseModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">نتایج جستجوی درس</h3>
+                    <span class="close-btn" onclick="closeModal()">&times;</span>
+                </div>
+                <div id="courseList" class="course-list">
+                    <!-- محتوای پویا اینجا نمایش داده می‌شود -->
+                </div>
+                <div class="modal-footer">
+                    <button class="cancel-btn" onclick="closeModal()">
+                        <i class="fas fa-times"></i> بستن پنجره
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول دروس انتخاب‌شده -->
+        <table>
+            <thead>
+                <tr>
+                    <th>نام درس</th>
+                    <th>کد درس</th>
+                    <th>واحدها</th>
+                    <th>زمان برگزاری</th>
+                    <th>مکان برگزاری</th>
+                    <th>نام استاد</th>
+                    <th>شهریه متغیر</th>
+                    <th>ظرفیت باقی‌مانده</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in enrollments %}
+                <tr>
+                    <td>{{ e.course.name }}</td>
+                    <td>{{ e.course.code }}</td>
+                    <td>{{ e.course.units }}</td>
+                    <td>{{ e.course.schedule }}</td>
+                    <td>{{ e.course.location }}</td>
+                    <td>{{ e.course.professor }}</td>
+                    <td>{{ e.course.fees|floatformat:"0" }} تومان</td>
+                    <td>{{ e.course.zarfiat }}</td>
+                    <td>
+                        <form method="post" action="{% url 'delete_enrollment' e.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="action-btn">حذف</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- فرم ثبت نهایی -->
+        <form method="post" action="{% url 'finalize_selection' %}">
+            {% csrf_token %}
+            <button type="submit" class="finalize-btn">ثبت نهایی انتخاب واحد</button>
+        </form>
+
+        <!-- دکمه چاپ -->
+        <div style="text-align: center;">
+            <button onclick="window.print()" class="print-btn">چاپ فرم انتخاب واحد</button>
+        </div>
+    </div>
+
+    <!-- فایل جاوااسکریپت -->
+    <script src="{% static 'select/js.js' %}"></script>
+</body>
+</html>

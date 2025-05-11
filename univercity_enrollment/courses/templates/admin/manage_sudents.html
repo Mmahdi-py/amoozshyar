@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت دانشجویان</title>
+    <link rel="stylesheet" href="{% static 'admin/ss.css' %}">
+</head>
+<body>
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+    <div class="container">
+        <h1>مدیریت اطلاعات کاربران</h1>
+
+        <!-- جستجوی دانشجو -->
+        <form method="get">
+            <label for="student_id">کد دانشجویی:</label>
+            <input type="text" name="student_id" id="student_id">
+            <button type="submit" class="btn btn-primary">جستجو</button>
+        </form>
+
+        {% if selected_student %}
+            <div class="student-details">
+                <h2>اطلاعات دانشجو</h2>
+                <p>نام: {{ selected_student.first_name }}</p>
+                <p>نام خانوادگی: {{ selected_student.last_name }}</p>
+                <p>رشته: {{ selected_student.major }}</p>
+                <p>کد ملی: {{ selected_student.national_id }}</p>
+                <p>نام پدر: {{ selected_student.father_name }}</p>
+                <h3>معدل: {{ gpa|floatformat:2 }}</h3>
+            </div>
+
+            <!-- افزودن درس -->
+            <form method="post">
+                {% csrf_token %}
+                <label for="course_code">کد درس:</label>
+                <input type="text" name="course_code">
+                <button type="submit" name="add_course" class="btn btn-success">افزودن درس</button>
+            </form>
+
+            <!-- جدول دروس انتخابی -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام درس</th>
+                        <th>کد درس</th>
+                        <th>واحد</th>
+                        <th>نمره</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.course.name }}</td>
+                        <td>{{ enrollment.course.code }}</td>
+                        <td>{{ enrollment.course.units }}</td>
+                        <td>{{ enrollment.grade|default:"-" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- ثبت نمره -->
+            <form method="post">
+                {% csrf_token %}
+                <label for="enrollment_id">انتخاب درس:</label>
+                <select name="enrollment_id">
+                    {% for enrollment in enrollments %}
+                        <option value="{{ enrollment.id }}">{{ enrollment.course.name }}</option>
+                    {% endfor %}
+                </select>
+                <label for="grade">نمره:</label>
+                <input type="text" name="grade">
+                <button type="submit" name="update_grade" class="btn btn-warning">ثبت نمره</button>
+            </form>
+        {% endif %}
+
+        <div class="btn-container">
+            <button onclick="location.href='{% url 'admin_panel' %}'" class="btn nav-btn">بازگشت به صفحه اصلی</button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود و ثبت نام</title>
+    <link rel="stylesheet" href="{% static 'login/style.css' %}">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<div class="messages">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<div class="container">
+    <!-- فرم ورود -->
+    <div class="form-box login">
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <h1>ورود</h1>
+            <div class="input-box">
+                <input type="text" name="username" placeholder="نام کاربری" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                <input type="password" name="password" placeholder="رمز عبور" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+            <div class="forgot-link">
+                <a href="#">فراموشی رمز عبور؟</a>
+            </div>
+            <button type="submit" class="btn">ورود</button>
+        </form>
+    </div>
+
+    <!-- فرم ثبت نام -->
+    <div class="form-box register">
+        <form method="post" action="{% url 'register' %}">
+            {% csrf_token %}
+            <h1>ثبت نام</h1>
+            <div class="input-box">
+                <input type="text" name="username" placeholder="نام کاربری" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                <input type="text" name="student_id" placeholder="کد دانشجویی" required>
+                <i class='bx bxs-id-card'></i>
+            </div>
+            <div class="input-box">
+                <input type="text" name="national_id" placeholder="کد ملی" required>
+                <i class='bx bxs-credit-card'></i>
+            </div>
+            <div class="input-box">
+                <input type="password" name="password1" placeholder="رمز عبور" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+            <div class="input-box">
+                <input type="password" name="password2" placeholder="تکرار رمز عبور" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+            <button type="submit" class="btn">ثبت نام</button>
+        </form>
+    </div>
+
+    <!-- پنل تغییر حالت -->
+    <div class="toggle-box">
+        <div class="toggle-panel toggle-left">
+            <h1>به سیستم وارد شوید</h1>
+            <p>حساب کاربری ندارید؟</p>
+            <button class="btn register-btn">ثبت نام</button>
+        </div>
+        <div class="toggle-panel toggle-right">
+            <h1>ثبت نام کنید</h1>
+            <p>قبلاً ثبت نام کرده‌اید؟</p>
+            <button class="btn login-btn">ورود</button>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'login/script.js' %}"></script>
+</body>
+</html>

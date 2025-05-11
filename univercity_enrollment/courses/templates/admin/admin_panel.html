@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت</title>
+    <!-- اتصال فایل CSS از پوشه استاتیک -->
+    <link rel="stylesheet" href="{% static 'admin/style.css' %}">
+</head>
+<body>
+    <div id="loader">
+        <div class="loader-container">
+            <div class="loader-spinner"></div>
+        </div>
+        <div class="loader-message">خوش آمدید! لطفاً کمی صبر کنید...</div>
+        <div class="loader-progress">
+            <div class="loader-progress-bar"></div>
+        </div>
+    </div>
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="container">
+        <button onclick="location.href='{% url 'logout' %}'" class="nav-btn">خروج</button>
+        <h1>پنل مدیریت</h1>
+
+        <h2>جستجوی دانشجو</h2>
+        <form method="get">
+            <input type="text" name="student_id" placeholder="شماره دانشجویی..." value="{{ request.GET.student_id }}" required>
+            <button type="submit">جستجو</button>
+        </form>
+
+        {% if selected_student %}
+        <h2>مدیریت نمرات برای دانشجو: {{ selected_student.user.username }}</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>نام درس</th>
+                    <th>کد درس</th>
+                    <th>نمره</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrollment in enrollments %}
+                <tr>
+                    <td>{{ enrollment.course.name }}</td>
+                    <td>{{ enrollment.course.code }}</td>
+                    <td>
+                        <form method="post" style="display: flex; align-items: center;">
+                            {% csrf_token %}
+                            <input type="hidden" name="enrollment_id" value="{{ enrollment.id }}">
+                            <input type="number" name="grade" value="{{ enrollment.grade }}" min="0" max="20" step="0.1" required>
+                            <button type="submit" name="update_grade">ثبت</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="enrollment_id" value="{{ enrollment.id }}">
+                            <button type="submit" name="delete_enrollment">حذف</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">هیچ درسی برای این دانشجو ثبت نشده است.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+
+        <h2>افزودن درس جدید</h2>
+<form method="post" action="{% url 'add_course' %}">
+    {% csrf_token %}
+    <input type="text" name="code" placeholder="کد درس" required>
+    <input type="text" name="name" placeholder="نام درس" required>
+    <input type="number" name="units" placeholder="تعداد واحد" required>
+    <input type="text" name="day" placeholder="روز هفته (مثلاً Saturday)" required>
+    <input type="time" name="start_time" required>
+    <input type="time" name="end_time" required>
+    <input type="text" name="schedule" placeholder="برنامه برگزاری" required>
+    <input type="text" name="location" placeholder="مکان برگزاری" required>
+    <input type="text" name="professor" placeholder="نام استاد" required>
+    <input type="number" name="fees" placeholder="شهریه متغیر" step="0.01" required>
+    <input type="number" name="zarfiat" placeholder="ظزفیت دانشجو" required>
+
+    <!-- بخش انتخاب پیش‌نیازها -->
+    <label for="prerequisites">پیش‌نیازها (انتخاب درس‌ها):</label>
+    <select name="prerequisites" id="prerequisites" multiple>
+        {% for course in courses %}
+        <option value="{{ course.code }}">{{ course.name }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">افزودن</button>
+</form>
+</form>
+
+        <h2>لیست دروس</h2>
+        <ul>
+            {% for course in courses %}
+            <li>
+                {{ course.name }} ({{ course.code }}) - {{ course.day }} {{ course.start_time }} تا {{ course.end_time }}
+<form method="post" style="display:inline;">
+    {% csrf_token %}
+    <input type="hidden" name="course_id" value="{{ course.id }}">
+    <button type="submit" name="delete_admin_course" class="btn btn-danger">حذف</button>
+</form>
+            </li>
+            {% empty %}
+            <li>هنوز درسی وجود ندارد.</li>
+            {% endfor %}
+        </ul>
+    </div>
+      <button onclick="location.href='{% url 'manage_students' %}'" class="nav-btn">
+        <i class='bx bx-log-out'></i>
+      مدیریت کاربران
+    </button>
+ <button onclick="location.href='{% url 'create_user' %}'" class="nav-btn">
+        <i class='bx bx-log-out'></i>
+      ایجاد کاربران
+    </button>
+<script src="{% static 'admin/script.js' %}"></script>
+</body>
+</html>

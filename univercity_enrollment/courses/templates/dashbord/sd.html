@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد دانشجو</title>
+     <link rel="stylesheet" href="{% static 'dashbord/style.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.0.7/css/boxicons.min.css">
+</head>
+<body>
+        <div id="loader">
+        <div class="loader-container">
+            <div class="loader-spinner"></div>
+        </div>
+        <div class="loader-message">خوش آمدید! لطفاً کمی صبر کنید...</div>
+        <div class="loader-progress">
+            <div class="loader-progress-bar"></div>
+        </div>
+    </div>
+    <header>
+        <div class="user-info">
+            <h2>سلام، {{ student.first_name }} {{ student.last_name }}</h2>
+            <p>شماره تماس: {{ student.phone_number }}</p>
+        </div>
+        <button onclick="location.href='{% url 'login' %}'" class="settings-btn">
+            <i class='bx bx-cog'></i>
+            تنظیمات
+        </button>
+    </header>
+
+    <nav>
+        <button onclick="location.href='{% url 'logout' %}'" class="nav-btn">
+            <i class='bx bx-home'></i>
+            صفحه اول
+        </button>
+        <button onclick="location.href='{% url 'logout' %}'" class="nav-btn">
+            <i class='bx bx-log-out'></i>
+            خروج
+        </button>
+    </nav>
+
+    <main>
+        <h1>خدمات دانشجویی</h1>
+        <div class="services">
+            <div class="service" onclick="location.href='{% url 'payment_page' %}'">
+                <i class="icon bx bxs-hand"></i>
+                <p>صندوق رفاه دانشجویی</p>
+            </div>
+            <div class="service" onclick="location.href='{% url 'login' %}'">
+                <i class="icon bx bxs-book-alt"></i>
+                <p>ثبت نام دروس دانشجو</p>
+            </div>
+            <div class="service" onclick="location.href='{% url 'select_courses' %}'">
+                <i class="icon bx bxs-book-open"></i>
+                <p>انتخاب واحد</p>
+            </div>
+            <div class="service" onclick="location.href='{% url 'karname' %}'">
+                <i class="icon bx bxs-graduation"></i>
+                <p>کارنامه</p>
+            </div>
+            <div class="service" onclick="location.href='{% url 'register' %}'">
+                <i class="icon bx bxs-file"></i>
+                <p>درخواست/مجوز</p>
+            </div>
+            <div class="service" onclick="location.href='{% url 'change_password' %}'">
+                <i class="icon bx bxs-star"></i>
+                <p>تنظیمات</p>
+            </div>
+        </div>
+    </main>
+<script src="{% static 'dashbord/js.js' %}"></script>
+</body>
+</html>
