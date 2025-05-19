@@ -684,7 +684,7 @@ from django.contrib import messages
 from django.db.models import Q
 from .models import Course, Enrollment, StudentProfile
 
-
+@staff_member_required
 def course_management(request):
     # بخش جستجوی درس
     course_code = request.GET.get('course_code', '')
