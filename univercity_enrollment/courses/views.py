@@ -678,4 +678,50 @@ def change_password(request):
     return render(request, 'login/changpass.html', {'form': form, 'student_profile': student_profile})
 
 
-#
+##########################################
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.db.models import Q
+from .models import Course, Enrollment, StudentProfile
+
+
+def course_management(request):
+    # بخش جستجوی درس
+    course_code = request.GET.get('course_code', '')
+    selected_course_id = request.GET.get('selected_course', '')
+    students = None
+    selected_course = None
+
+    # جستجوی دروس بر اساس کد درس
+    if course_code:
+        courses = Course.objects.filter(
+            Q(code__icontains=course_code) | Q(name__icontains=course_code))
+    else:
+        courses = Course.objects.none()
+
+    # اگر درس خاصی انتخاب شده باشد
+    if selected_course_id:
+        selected_course = get_object_or_404(Course, id=selected_course_id)
+        students = Enrollment.objects.filter(course=selected_course).select_related('student')
+
+    # حذف دانشجو از درس
+    if request.method == 'POST' and 'delete_student' in request.POST:
+        enrollment_id = request.POST.get('enrollment_id')
+
+        # بررسی مقداردهی `enrollment_id`
+        if enrollment_id:
+            enrollment = get_object_or_404(Enrollment, id=enrollment_id)
+            student_name = f"{enrollment.student.first_name} {enrollment.student.last_name}"
+            enrollment.delete()
+            messages.success(request, f'دانشجو {student_name} با موفقیت از درس حذف شد.')
+            return redirect(f'{request.path}?selected_course={selected_course_id}')
+        else:
+            messages.error(request, "شناسه‌ی دانشجو ارسال نشده است.")
+
+    context = {
+        'course_code': course_code,
+        'courses': courses,
+        'selected_course': selected_course,
+        'students': students,
+    }
+    return render(request, 'admin/courses.html', context)

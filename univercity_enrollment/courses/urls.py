@@ -20,7 +20,8 @@ urlpatterns = [
     path('manage-students/', views.manage_students, name='manage_students'),
     path('create_user/', views.create_user, name='create_user'),
     path('home/',views.student_dashboard,name='sd'),
-    path('karname',views.transcript , name='karname')
+    path('karname/',views.transcript , name='karname'),
+    path('managment/',views.course_management, name='managment')
     # مسیر مدیریت اطلاعات کاربران
 
 ]

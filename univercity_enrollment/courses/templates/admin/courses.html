@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت دروس و دانشجویان</title>
+    <link rel="stylesheet" href="{% static 'admin/cours.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- لودینگ صفحه -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-message">در حال بارگذاری سیستم مدیریت دروس...</div>
+        </div>
+    </div>
+
+    <!-- محتویات اصلی -->
+    <div class="main-container hidden">
+        <div class="scrollable-container">
+            <div class="card">
+                <div class="card-header">
+                    <h1><i class="fas fa-book-open"></i> مدیریت دروس و دانشجویان</h1>
+                </div>
+
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="form-container">
+                    <!-- فرم جستجوی درس -->
+                    <form method="get" action="" class="search-form">
+                        <div class="form-group">
+                            <label for="course_code"><i class="fas fa-search"></i> جستجوی درس:</label>
+                            <div class="search-input-container">
+                                <input type="text" id="course_code" name="course_code" value="{{ course_code }}" placeholder="کد یا نام درس را وارد کنید">
+                                <button type="submit" class="btn btn-search">
+                                    <i class="fas fa-search"></i> جستجو
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- نتایج جستجو -->
+                    {% if courses %}
+                    <div class="courses-list">
+                        <h3><i class="fas fa-list"></i> نتایج جستجو:</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>کد درس</th>
+                                        <th>نام درس</th>
+                                        <th>تعداد واحد</th>
+                                        <th>استاد</th>
+                                        <th>زمان برگزاری</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for course in courses %}
+                                    <tr>
+                                        <td>{{ course.code }}</td>
+                                        <td>{{ course.name }}</td>
+                                        <td>{{ course.units }}</td>
+                                        <td>{{ course.professor }}</td>
+                                        <td>{{ course.day }} ساعت {{ course.start_time|time:"H:i" }} تا {{ course.end_time|time:"H:i" }}</td>
+                                        <td>
+                                            <a href="?course_code={{ course_code }}&selected_course={{ course.id }}" class="btn btn-view">
+                                                <i class="fas fa-users"></i> مشاهده دانشجویان
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- نمایش دانشجویان درس انتخاب شده -->
+                    {% if selected_course %}
+                    <div class="students-section">
+                        <div class="section-header">
+                            <h3>
+                                <i class="fas fa-users"></i> دانشجویان درس:
+                                <span class="course-title">{{ selected_course.code }} - {{ selected_course.name }}</span>
+                                <span class="students-count">({{ students.count }} دانشجو)</span>
+                            </h3>
+                        </div>
+
+                        {% if students %}
+                        <div class="table-responsive">
+                            <table class="students-table">
+                                <thead>
+                                    <tr>
+                                        <th>ردیف</th>
+                                        <th>کد دانشجویی</th>
+                                        <th>نام دانشجو</th>
+                                        <th>کد ملی</th>
+                                        <th>رشته</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for enrollment in students %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ enrollment.student.student_id }}</td>
+                                        <td>{{ enrollment.student.first_name }} {{ enrollment.student.last_name }}</td>
+                                        <td>{{ enrollment.student.national_id }}</td>
+                                        <td>{{ enrollment.student.reshteh }}</td>
+                                        <td>
+                                            <form method="post" class="delete-form">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="enrollment_id" value="{{ enrollment.id }}">
+                                                <button type="submit" name="delete_student" class="btn btn-danger"
+                                                        onclick="return confirm('آیا از حذف این دانشجو از درس مطمئن هستید؟')">
+                                                    <i class="fas fa-trash-alt"></i> حذف
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="no-students">
+                            <i class="fas fa-info-circle"></i> هیچ دانشجویی در این درس ثبت‌نام نکرده است.
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'admin/cours.js' %}"></script>
+</body>
+</html>
