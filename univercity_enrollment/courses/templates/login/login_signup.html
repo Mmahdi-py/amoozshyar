@@ -25,7 +25,13 @@
     <div class="form-box login">
         <form method="post" action="{% url 'login' %}">
             {% csrf_token %}
+            <h1>سامانه آموزشیار</h1>
+            <br>
+            <br>
+            <br>
+            <br>
             <h1>ورود</h1>
+                 <br>
             <div class="input-box">
                 <input type="text" name="username" placeholder="نام کاربری" required>
                 <i class='bx bxs-user'></i>
@@ -33,9 +39,6 @@
             <div class="input-box">
                 <input type="password" name="password" placeholder="رمز عبور" required>
                 <i class='bx bxs-lock-alt'></i>
-            </div>
-            <div class="forgot-link">
-                <a href="#">فراموشی رمز عبور؟</a>
             </div>
             <button type="submit" class="btn">ورود</button>
         </form>
