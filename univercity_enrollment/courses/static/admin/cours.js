@@ -1,14 +1,5 @@
 // اسکریپت‌های مخصوص صفحه مدیریت دروس
 document.addEventListener('DOMContentLoaded', function() {
-    // شبیه سازی لودینگ
-    setTimeout(function() {
-        document.getElementById('loader').style.opacity = '0';
-        document.querySelector('.main-container').classList.remove('hidden');
-
-        setTimeout(function() {
-            document.getElementById('loader').style.display = 'none';
-        }, 500);
-    }, 1000);
 
     // اعتبارسنجی فرم جستجو
     const searchForm = document.querySelector('.search-form');

@@ -20,7 +20,7 @@ class RegisterForm(UserCreationForm):
             raise forms.ValidationError("کد ملی و کد دانشجویی الزامی هستند.")
 
         try:
-            student_profile = StudentProfile.objects.get(student_id=student_id, national_id=national_id, user=None)
+            student_profile = StudentProfile.objects.get(student_id=student_id, national_id=national_id)
         except StudentProfile.DoesNotExist:
             raise forms.ValidationError("کد ملی یا کد دانشجویی در سیستم یافت نشد.")
 

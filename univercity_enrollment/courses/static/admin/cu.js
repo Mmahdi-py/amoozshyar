@@ -1,14 +1,6 @@
 // اسکریپت برای مدیریت لودر و انیمیشن‌ها
 document.addEventListener('DOMContentLoaded', function() {
     // شبیه سازی لودینگ
-    setTimeout(function() {
-        document.getElementById('loader').style.opacity = '0';
-        document.querySelector('.main-container').classList.remove('hidden');
-
-        setTimeout(function() {
-            document.getElementById('loader').style.display = 'none';
-        }, 500);
-    }, 1500);
 
     // اعتبارسنجی فرم
     const form = document.querySelector('form');

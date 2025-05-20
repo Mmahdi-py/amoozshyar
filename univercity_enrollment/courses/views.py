@@ -2,6 +2,10 @@ from .models import StudentProfile
 from decimal import Decimal, InvalidOperation
 from django.contrib import messages
 from django.shortcuts import redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.db.models import Q
+from .models import Course, Enrollment, StudentProfile
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
@@ -470,6 +474,7 @@ from django.contrib.auth.models import User
 def create_user(request):
     if request.method == 'POST':
         student_id = request.POST.get('student_id')
+        fixed_fee = request.POST.get('fixed_fee')
         national_id = request.POST.get('national_id')
         first_name = request.POST.get('first_name')
         last_name = request.POST.get('last_name')
@@ -517,7 +522,8 @@ def create_user(request):
                 address=address,
                 phone_number=phone_number,
                 reshteh=reshteh,
-                father=father
+                father=father,
+                fixed_fee=fixed_fee,
             )
             messages.success(request, f"کاربر با نام {first_name} {last_name} با موفقیت ایجاد شد.")
             return redirect('manage_students')  # بازگشت به صفحه مدیریت دانشجویان
@@ -679,10 +685,7 @@ def change_password(request):
 
 
 ##########################################
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib import messages
-from django.db.models import Q
-from .models import Course, Enrollment, StudentProfile
+
 
 @staff_member_required
 def course_management(request):
