@@ -11,15 +11,15 @@
 .search-input-container input {
     flex: 1;
 }
+.a{
+    border-radius: 5px;
+}
 
 .btn-search {
     padding: 12px 20px;
-    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    background: linear-gradient(135deg, #2095ff 0%, #1c22ff 100%);
     color: white;
-}
-
-.btn-search:hover {
-    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    border-radius: 5px;
 }
 
 .courses-list {
