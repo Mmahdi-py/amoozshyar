@@ -9,10 +9,11 @@ function searchCourse() {
         headers: {
             'Accept': 'application/json',
         }
+
     })
     .then(response => {
         if (!response.ok) {
-            throw new Error('خطا در ارتباط با سرور');
+            throw new Error('خطا در ارتباط با سرور kdjs');
         }
         return response.json();
     })
