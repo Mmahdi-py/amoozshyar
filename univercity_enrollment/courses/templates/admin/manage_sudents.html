@@ -9,19 +9,21 @@
 </head>
 <body>
 {% if messages %}
-    <ul class="messages">
+    <div class="messages">
         {% for message in messages %}
-            <li class="message {{ message.tags }}">{{ message }}</li>
+            <div class="message {{ message.tags }}">{{ message }}</div>
         {% endfor %}
-    </ul>
+    </div>
 {% endif %}
     <div class="container">
         <h1>مدیریت اطلاعات کاربران</h1>
 
         <!-- جستجوی دانشجو -->
-        <form method="get">
-            <label for="student_id">کد دانشجویی:</label>
-            <input type="text" name="student_id" id="student_id">
+        <form method="get" class="form-row">
+            <div class="form-group">
+                <label for="student_id">کد دانشجویی:</label>
+                <input type="text" name="student_id" id="student_id">
+            </div>
             <button type="submit" class="btn btn-primary">جستجو</button>
         </form>
 
@@ -37,15 +39,17 @@
             </div>
 
             <!-- افزودن درس -->
-            <form method="post">
+            <form method="post" class="form-row">
                 {% csrf_token %}
-                <label for="course_code">کد درس:</label>
-                <input type="text" name="course_code">
+                <div class="form-group">
+                    <label for="course_code">کد درس:</label>
+                    <input type="text" name="course_code" id="course_code">
+                </div>
                 <button type="submit" name="add_course" class="btn btn-success">افزودن درس</button>
             </form>
 
             <!-- جدول دروس انتخابی -->
-            <table>
+            <table class="table-stack">
                 <thead>
                     <tr>
                         <th>نام درس</th>
@@ -57,26 +61,30 @@
                 <tbody>
                     {% for enrollment in enrollments %}
                     <tr>
-                        <td>{{ enrollment.course.name }}</td>
-                        <td>{{ enrollment.course.code }}</td>
-                        <td>{{ enrollment.course.units }}</td>
-                        <td>{{ enrollment.grade|default:"-" }}</td>
+                        <td data-label="نام درس">{{ enrollment.course.name }}</td>
+                        <td data-label="کد درس">{{ enrollment.course.code }}</td>
+                        <td data-label="واحد">{{ enrollment.course.units }}</td>
+                        <td data-label="نمره">{{ enrollment.grade|default:"-" }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
 
             <!-- ثبت نمره -->
-            <form method="post">
+            <form method="post" class="form-row">
                 {% csrf_token %}
-                <label for="enrollment_id">انتخاب درس:</label>
-                <select name="enrollment_id">
-                    {% for enrollment in enrollments %}
-                        <option value="{{ enrollment.id }}">{{ enrollment.course.name }}</option>
-                    {% endfor %}
-                </select>
-                <label for="grade">نمره:</label>
-                <input type="text" name="grade">
+                <div class="form-group">
+                    <label for="enrollment_id">انتخاب درس:</label>
+                    <select name="enrollment_id" id="enrollment_id">
+                        {% for enrollment in enrollments %}
+                            <option value="{{ enrollment.id }}">{{ enrollment.course.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="grade">نمره:</label>
+                    <input type="text" name="grade" id="grade" inputmode="decimal">
+                </div>
                 <button type="submit" name="update_grade" class="btn btn-warning">ثبت نمره</button>
             </form>
         {% endif %}

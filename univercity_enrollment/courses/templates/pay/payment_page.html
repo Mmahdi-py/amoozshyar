@@ -1,29 +1,27 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرداخت شهریه</title>
     <link rel="stylesheet" href="{% static 'main.css' %}">
 </head>
 <body>
+{% if messages %}
 <div class="messages">
-    {% if messages %}
-        {% for message in messages %}
-            <div class="message {{ message.tags }}">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endif %}
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
 </div>
+{% endif %}
 
-{% block content %}
 <div class="student-info">
     <h2>اطلاعات دانشجو</h2>
     <p>نام کامل: {{ student_profile.first_name }} {{ student_profile.last_name }}</p>
     <p>شماره دانشجویی: {{ student_profile.student_id }}</p>
     <p>رشته: {{ student_profile.reshteh }}</p>
-    <p><strong>بدهی فعلی: {{ student_profile.calculate_total_debt|floatformat:"0" }} تومان</strong></p>
+    <p class="total-debt">بدهی فعلی: {{ student_profile.calculate_total_debt|floatformat:"0" }} تومان</p>
 </div>
 
 <div class="payment-form">
@@ -32,18 +30,17 @@
         {% csrf_token %}
         <div class="form-group">
             <label for="amount">مبلغ پرداختی (تومان):</label>
-            <input type="number" id="amount" name="amount"
+            <input type="number" id="amount" name="amount" inputmode="numeric"
                    max="{{ student_profile.calculate_total_debt|floatformat:"0" }}"
                    placeholder="حداکثر {{ student_profile.calculate_total_debt|floatformat:"0" }} تومان" required>
         </div>
-
         <button type="submit" class="btn btn-primary">پرداخت</button>
     </form>
 </div>
 
 <div class="payment-history">
     <h2>سابقه پرداخت‌ها</h2>
-    <table class="table">
+    <table class="table table-stack">
         <thead>
             <tr>
                 <th>تاریخ</th>
@@ -55,20 +52,26 @@
         <tbody>
             {% for payment in payment_history %}
             <tr>
-                <td>{{ payment.payment_date|date:"Y/m/d H:i" }}</td>
-                <td>{{ payment.amount|floatformat:"0" }}</td>
-                <td>{{ payment.tracking_code }}</td>
-                <td>{% if payment.is_successful %}موفق{% else %}ناموفق{% endif %}</td>
+                <td data-label="تاریخ">{{ payment.payment_date|date:"Y/m/d H:i" }}</td>
+                <td data-label="مبلغ (تومان)">{{ payment.amount|floatformat:"0" }}</td>
+                <td data-label="کد پیگیری">{{ payment.tracking_code }}</td>
+                <td data-label="وضعیت">
+                    {% if payment.is_successful %}
+                        <span class="status-passed">موفق</span>
+                    {% else %}
+                        <span class="status-failed">ناموفق</span>
+                    {% endif %}
+                </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="4">هیچ پرداختی ثبت نشده است</td>
+                <td colspan="4" class="no-records">هیچ پرداختی ثبت نشده است</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
-{% endblock %}
+
 <script src="{% static 'pay/pay.js' %}"></script>
 </body>
 </html>

@@ -53,18 +53,18 @@ class Course(models.Model):
     def __str__(self):
         return f"{self.code} - {self.name}"
 
-
 class Enrollment(models.Model):
     student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE)
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    course_code = models.CharField(max_length=10, blank=True)  # ← اسم دیگه
     is_finalized = models.BooleanField(default=False)
     grade = models.FloatField(null=True, blank=True)
 
-    class Meta:
-        unique_together = ('student', 'course')
-
-    def __str__(self):
-        return f"{self.student.user.username} -> {self.course.code}"
+    def save(self, *args, **kwargs):
+        # خودکار از course پر کن
+        if not self.course_code and self.course:
+            self.course_code = self.course.code
+        super().save(*args, **kwargs)
 
 class Payment(models.Model):
         student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE)

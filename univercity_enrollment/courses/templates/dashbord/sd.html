@@ -5,65 +5,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>داشبورد دانشجو</title>
-     <link rel="stylesheet" href="{% static 'main.css' %}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.0.7/css/boxicons.min.css">
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
 </head>
+
 <body>
-        <div id="loader">
-        <div class="loader-container">
-            <div class="loader-spinner"></div>
+
+    <!-- پیام‌ها -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
     </div>
+    {% endif %}
+
+    <!-- هدر -->
     <header>
         <div class="user-info">
-            <h2>سلام، {{ student.first_name }} {{ student.last_name }}</h2>
+            <h2>سلام: {{ student.first_name }} {{ student.last_name }}</h2>
             <p>شماره تماس: {{ student.phone_number }}</p>
         </div>
-        <button onclick="location.href='{% url 'login' %}'" class="settings-btn">
+        <button type="button" onclick="location.href='{% url 'change_password' %}'" class="settings-btn">
             <i class='bx bx-cog'></i>
             تنظیمات
         </button>
     </header>
 
+    <!-- ناوبری -->
     <nav>
-        <button onclick="location.href='{% url 'logout' %}'" class="nav-btn">
+        <button type="button" onclick="location.href='{% url 'dashboard' %}'" class="nav-btn">
             <i class='bx bx-home'></i>
             صفحه اول
         </button>
-        <button onclick="location.href='{% url 'logout' %}'" class="nav-btn">
+        <button type="button" onclick="location.href='{% url 'logout' %}'" class="nav-btn">
             <i class='bx bx-log-out'></i>
             خروج
         </button>
     </nav>
 
+    <!-- محتوای اصلی -->
     <main>
         <h1>خدمات دانشجویی</h1>
+
         <div class="services">
             <div class="service" onclick="location.href='{% url 'payment_page' %}'">
-                <i class="icon bx bxs-hand"></i>
-                <p>صندوق رفاه دانشجویی</p>
+                <span class="icon"><i class='bx bxs-hand'></i></span>
+                <p>واحد مالی</p>
             </div>
-            <div class="service" onclick="location.href='{% url 'login' %}'">
-                <i class="icon bx bxs-book-alt"></i>
-                <p>ثبت نام دروس دانشجو</p>
-            </div>
+
+
             <div class="service" onclick="location.href='{% url 'select_courses' %}'">
-                <i class="icon bx bxs-book-open"></i>
+                <span class="icon"><i class='bx bxs-book-open'></i></span>
                 <p>انتخاب واحد</p>
             </div>
+
             <div class="service" onclick="location.href='{% url 'karname' %}'">
-                <i class="icon bx bxs-graduation"></i>
+                <span class="icon"><i class='bx bxs-graduation'></i></span>
                 <p>کارنامه</p>
             </div>
+
             <div class="service" onclick="location.href='{% url 'register' %}'">
-                <i class="icon bx bxs-file"></i>
+                <span class="icon"><i class='bx bxs-file'></i></span>
                 <p>درخواست/مجوز</p>
             </div>
+
             <div class="service" onclick="location.href='{% url 'change_password' %}'">
-                <i class="icon bx bxs-star"></i>
+                <span class="icon"><i class='bx bxs-star'></i></span>
                 <p>تنظیمات</p>
             </div>
         </div>
     </main>
-<script src="{% static 'dashbord/js.js' %}"></script>
+
+    <script src="{% static 'dashbord/js.js' %}"></script>
 </body>
 </html>

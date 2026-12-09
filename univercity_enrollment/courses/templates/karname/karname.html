@@ -1,109 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
 {% load static %}
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-   <link rel="stylesheet" href="{% static 'main.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'main.css' %}">
     <title>کارنامه تحصیلی</title>
-    <style>
-        /* تنظیمات استایل سرمه‌ای و سفید */
-        .container {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: #ffffff; /* سفید */
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* سایه نرم */
-            border-radius: 10px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #003366; /* سرمه‌ای */
-            margin-bottom: 20px;
-        }
-
-        .student-info {
-            margin-bottom: 20px;
-            padding: 15px;
-            background-color: #f5f5f5; /* خاکستری روشن */
-            border-radius: 8px;
-            border-left: 5px solid #003366; /* نواری سرمه‌ای */
-        }
-
-        .transcript-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background-color: #ffffff; /* سفید */
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* سایه نرم */
-        }
-
-        .transcript-table th, .transcript-table td {
-            padding: 12px;
-            text-align: center;
-            border: 1px solid #cccccc;
-            color: #333333; /* رنگ متن عمومی */
-        }
-
-        .transcript-table th {
-            background-color: #003366; /* سرمه‌ای تیره */
-            color: #ffffff; /* سفید */
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        .transcript-table tr.passed {
-            background-color: #d9edf7; /* آبی روشن */
-        }
-
-        .transcript-table tr.failed {
-            background-color: #f8d7da; /* صورتی روشن */
-        }
-
-        .status-passed {
-            color: #006400; /* سبز تیره */
-            font-weight: bold;
-        }
-
-        .status-failed {
-            color: #8b0000; /* قرمز تیره */
-            font-weight: bold;
-        }
-
-        .no-records {
-            text-align: center;
-            padding: 20px;
-            color: #003366; /* سرمه‌ای */
-            font-style: italic;
-        }
-
-        .transcript-summary {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f5f5f5; /* خاکستری روشن */
-            border-radius: 8px;
-            border-left: 5px solid #003366; /* نواری سرمه‌ای */
-        }
-
-        button {
-            padding: 8px 15px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            background-color: #003366; /* سرمه‌ای */
-            color: #ffffff; /* سفید */
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-
-        button:hover {
-            background-color: #00509e; /* سرمه‌ای روشن‌تر */
-        }
-    </style>
 </head>
 <body>
-    {% block content %}
     <div class="container">
         <h1>کارنامه تحصیلی</h1>
 
@@ -113,7 +17,7 @@
             <p><strong>تعداد کل واحدها:</strong> {{ enrollments|length }}</p>
         </div>
 
-        <table class="transcript-table">
+        <table class="transcript-table table-stack">
             <thead>
                 <tr>
                     <th>ردیف</th>
@@ -128,19 +32,15 @@
             <tbody>
                 {% for enrollment in enrollments %}
                 <tr class="{% if enrollment.grade and enrollment.grade < 10 %}failed{% elif enrollment.grade %}passed{% endif %}">
-                    <td>{{ forloop.counter }}</td>
-                    <td>{{ enrollment.course.name }}</td>
-                    <td>{{ enrollment.course.code }}</td>
-                    <td>{{ enrollment.course.units }}</td>
-                    <td>{{ enrollment.course.professor }}</td>
-                    <td>
-                        {% if enrollment.grade %}
-                            {{ enrollment.grade }}
-                        {% else %}
-                            -
-                        {% endif %}
+                    <td data-label="ردیف">{{ forloop.counter }}</td>
+                    <td data-label="نام درس">{{ enrollment.course.name }}</td>
+                    <td data-label="کد درس">{{ enrollment.course.code }}</td>
+                    <td data-label="تعداد واحد">{{ enrollment.course.units }}</td>
+                    <td data-label="نام استاد">{{ enrollment.course.professor }}</td>
+                    <td data-label="نمره">
+                        {% if enrollment.grade %}{{ enrollment.grade }}{% else %}-{% endif %}
                     </td>
-                    <td>
+                    <td data-label="وضعیت">
                         {% if enrollment.grade %}
                             {% if enrollment.grade < 10 %}
                                 <span class="status-failed">مردود</span>
@@ -164,7 +64,12 @@
             <p><strong>تعداد واحدهای گذرانده:</strong> {{ total_passed_units }}</p>
             <p><strong>معدل:</strong> {{ gpa|floatformat:2 }}</p>
         </div>
+
+        <!-- دکمه پرینت -->
+        <button type="button" class="print-btn" onclick="window.print()">
+            <i class='bx bx-printer'></i>
+            پرینت کارنامه
+        </button>
     </div>
-    {% endblock %}
 </body>
 </html>

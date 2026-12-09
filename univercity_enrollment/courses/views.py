@@ -7,6 +7,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth import update_session_auth_hash
 import re
+from django.contrib.auth import logout
+from django.contrib import messages
+from django.shortcuts import redirect
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -104,13 +107,14 @@ def select_courses(request):
         try:
             # دریافت درس انتخاب‌شده بر اساس شناسه
             course = Course.objects.get(id=course_id)
+            course_code = course.code
 
             # بررسی ظرفیت درس
             if course.zarfiat <= 0:
                 return JsonResponse({"success": False, "error": f"ظرفیت درس '{course.name}' تکمیل است."}, status=400)
 
             # بررسی اینکه آیا دانشجو قبلاً این درس را انتخاب کرده است
-            if Enrollment.objects.filter(student=student_profile, course=course).exists():
+            if Enrollment.objects.filter(student=student_profile, course_code=course_code).exists():
                 return JsonResponse({"success": False, "error": f"درس '{course.name}' قبلاً انتخاب شده است."},
                                     status=400)
 
@@ -129,7 +133,7 @@ def select_courses(request):
                 }, status=400)
 
             # ثبت درس و کاهش ظرفیت
-            Enrollment.objects.create(student=student_profile, course=course)
+            Enrollment.objects.create(student=student_profile, course=course,course_code=course_code)
             course.zarfiat -= 1
             course.save()
 
@@ -429,7 +433,7 @@ def login_view(request):
                 if user.is_staff:  # بررسی اینکه کاربر مدیر است
                     return redirect('admin_panel')  # هدایت مدیر به پنل مدیریت
                 else:
-                    return redirect('sd')  # هدایت دانشجو به پرتال دانشجویی
+                    return redirect('dashboard')  # هدایت دانشجو به پرتال دانشجویی
         messages.error(request, "نام کاربری یا رمز عبور اشتباه است.")
     else:
         form = AuthenticationForm()
@@ -678,4 +682,7 @@ def change_password(request):
     return render(request, 'login/changpass.html', {'form': form, 'student_profile': student_profile})
 
 
-#
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')

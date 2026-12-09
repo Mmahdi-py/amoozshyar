@@ -11,13 +11,9 @@
 <body>
     <!-- نمایش پیام‌ها -->
     <div id="messages-container" class="messages">
-        {% if messages %}
-        <div class="messages">
-            {% for message in messages %}
-                <div class="message {{ message.tags }}">{{ message }}</div>
-            {% endfor %}
-        </div>
-        {% endif %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
     </div>
 
     <div class="container">
@@ -57,15 +53,13 @@
                     <!-- محتوای پویا اینجا نمایش داده می‌شود -->
                 </div>
                 <div class="modal-footer">
-                    <button class="cancel-btn" onclick="closeModal()">
-                        <i class="fas fa-times"></i> بستن پنجره
-                    </button>
+                    <button class="cancel-btn" onclick="closeModal()">بستن پنجره</button>
                 </div>
             </div>
         </div>
 
         <!-- جدول دروس انتخاب‌شده -->
-        <table>
+        <table class="table-stack">
             <thead>
                 <tr>
                     <th>نام درس</th>
@@ -82,20 +76,24 @@
             <tbody>
                 {% for e in enrollments %}
                 <tr>
-                    <td>{{ e.course.name }}</td>
-                    <td>{{ e.course.code }}</td>
-                    <td>{{ e.course.units }}</td>
-                    <td>{{ e.course.schedule }}</td>
-                    <td>{{ e.course.location }}</td>
-                    <td>{{ e.course.professor }}</td>
-                    <td>{{ e.course.fees|floatformat:"0" }} تومان</td>
-                    <td>{{ e.course.zarfiat }}</td>
-                    <td>
+                    <td data-label="نام درس">{{ e.course.name }}</td>
+                    <td data-label="کد درس">{{ e.course.code }}</td>
+                    <td data-label="واحدها">{{ e.course.units }}</td>
+                    <td data-label="زمان برگزاری">{{ e.course.schedule }}</td>
+                    <td data-label="مکان برگزاری">{{ e.course.location }}</td>
+                    <td data-label="نام استاد">{{ e.course.professor }}</td>
+                    <td data-label="شهریه متغیر">{{ e.course.fees|floatformat:"0" }} تومان</td>
+                    <td data-label="ظرفیت باقی‌مانده">{{ e.course.zarfiat }}</td>
+                    <td data-label="عملیات">
                         <form method="post" action="{% url 'delete_enrollment' e.id %}">
                             {% csrf_token %}
                             <button type="submit" class="action-btn">حذف</button>
                         </form>
                     </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="no-records">هنوز درسی انتخاب نشده است.</td>
                 </tr>
                 {% endfor %}
             </tbody>
